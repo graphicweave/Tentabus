@@ -1,11 +1,11 @@
-# Contributing to Mintmail
+# Contributing to Tentabus
 
-Thank you for helping. Mintmail handles people's email, so security rules come before features.
+Thank you for helping. Tentabus handles people's email, so security rules come before features.
 New to the project? Start with the quick start in `README.md`.
 
 ## Licence and sign-off
 
-Mintmail is GPL-3.0-or-later with an exception for skins and plugins (see `README.md` and `LICENSE.md`). By contributing you agree your work is released under the same terms.
+Tentabus is GPL-3.0-or-later with an exception for skins and plugins (see `README.md` and `LICENSE.md`). By contributing you agree your work is released under the same terms.
 
 Every commit must carry a Developer Certificate of Origin sign-off (`git commit -s`), stating that you wrote the change or have the right to submit it under this licence:
 

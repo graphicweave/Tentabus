@@ -80,7 +80,7 @@ export class AdminAuthController {
   @AllowPasswordStage()
   async enroll(@Req() req: AdminRequest) {
     if (req.admin.stage !== 'password') throw new BadRequestException('already signed in');
-    return this.auth.startEnrollment(req.admin, 'Mintmail');
+    return this.auth.startEnrollment(req.admin, 'Tentabus');
   }
 
   @Post('verify')

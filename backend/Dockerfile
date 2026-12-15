@@ -1,5 +1,5 @@
-# Mintmail API image. Also runs the operator CLI (migrations, tenants, mail servers).
-# Build from the repo root:  docker build -f backend/Dockerfile -t mintmail-api .
+# Tentabus API image. Also runs the operator CLI (migrations, tenants, mail servers).
+# Build from the repo root:  docker build -f backend/Dockerfile -t tentabus-api .
 FROM node:24.22.1-alpine AS build
 WORKDIR /app
 COPY backend/package.json backend/package-lock.json ./
@@ -11,11 +11,11 @@ RUN npm run build && npm prune --omit=dev --no-fund --no-audit
 FROM node:24.22.1-alpine
 ENV NODE_ENV=production
 WORKDIR /app
-RUN addgroup -S mintmail && adduser -S mintmail -G mintmail
+RUN addgroup -S tentabus && adduser -S tentabus -G tentabus
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY backend/package.json ./
-USER mintmail
+USER tentabus
 EXPOSE 3000
 # Port check only: the API answers 401/400 to anonymous requests, which is still "up".
 HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
