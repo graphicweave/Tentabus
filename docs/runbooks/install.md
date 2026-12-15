@@ -162,7 +162,7 @@ The server can also serve a static website (for example your product homepage) a
 
 1. Point the domain and `www` at the server with DNS A records (Cloudflare: DNS only).
 2. In `deploy/.env` add `TENTABUS_SITE=1` and `SITE_DOMAIN=example.com`.
-3. Copy the website's files into `deploy/site/www/` (at least `index.html`; `404.html` is used for missing pages), or set `SITE_ROOT` in `deploy/.env` to another folder, relative to `deploy/`. Tentabus's own server uses `SITE_ROOT=../website/public`, so tentabus.com updates with every deploy.
+3. Copy the website's files into `deploy/site/www/` (at least `index.html`; `404.html` is used for missing pages), or set `SITE_ROOT` in `deploy/.env` to another folder, relative to `deploy/`. Tentabus's own server uses `SITE_ROOT=/opt/tentabus-mail-website/public`, a read-only copy of the website repository.
 4. Run `./deploy/install.sh webmail.example.com --letsencrypt`: it adds `example.com` and `www.example.com` to the certificate and starts serving them. `www` redirects to the bare domain.
 
 Updating the site later only needs new files in that folder; no restart.

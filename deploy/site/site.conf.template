@@ -51,6 +51,10 @@ server {
     # Static pages: their own small inline scripts and styles, Google Fonts, nothing else.
     add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" always;
 
+    # Never serve hidden files or folders (.git, .env ...), even if the site folder holds them.
+    location ~ /\. {
+        return 404;
+    }
     location / {
         limit_except GET HEAD { deny all; }
         try_files $uri $uri.html $uri/ =404;
