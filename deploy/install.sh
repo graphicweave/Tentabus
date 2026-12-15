@@ -103,6 +103,13 @@ else
 fi
 NAMES=("$DOMAIN")
 [ -z "$RENDER_DOMAIN" ] || NAMES+=("$RENDER_DOMAIN")
+# Site add-on (deploy/site): the public website's names share the certificate.
+if grep -qx 'TENTABUS_SITE=1' .env; then
+  SITE_DOMAIN=$(sed -n 's/^SITE_DOMAIN=//p' .env)
+  [[ "$SITE_DOMAIN" =~ ^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)+$ ]] \
+    || { echo "TENTABUS_SITE=1 needs a valid SITE_DOMAIN in deploy/.env" >&2; exit 1; }
+  NAMES+=("$SITE_DOMAIN" "www.$SITE_DOMAIN")
+fi
 
 step "TLS certificate"
 mkdir -p certs acme

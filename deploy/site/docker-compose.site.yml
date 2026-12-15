@@ -1,0 +1,12 @@
+# Site add-on: serves a static public website (for example the product's own homepage) from this
+# server, next to the webmail, under its own host names. Off by default. Turned on by
+#   TENTABUS_SITE=1 and SITE_DOMAIN=example.com in deploy/.env, then ./deploy/install.sh <webmail-domain>
+# which also adds SITE_DOMAIN and www.SITE_DOMAIN to the certificate. Files go into deploy/site/www/,
+# or set SITE_ROOT to another folder (relative to deploy/), e.g. ../website/public for Tentabus's own site.
+services:
+  web:
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN in deploy/.env}
+    volumes:
+      - ./site/site.conf.template:/etc/nginx/templates/site.conf.template:ro
+      - ${SITE_ROOT:-./site/www}:/srv/site:ro

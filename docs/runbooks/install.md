@@ -156,6 +156,17 @@ The project was called Foxalora until 2026-12-03 and Mintmail until 2026-12-15. 
 
 Users are signed out once (sessions live in Valkey, which starts empty). `deploy/.env`, certificates and the install folder stay as they are.
 
+### Optional: a public website on the same server (site add-on)
+
+The server can also serve a static website (for example your product homepage) at its own domain, next to the webmail. It is a separate origin: it never sees the webmail's cookies. Off by default.
+
+1. Point the domain and `www` at the server with DNS A records (Cloudflare: DNS only).
+2. In `deploy/.env` add `TENTABUS_SITE=1` and `SITE_DOMAIN=example.com`.
+3. Copy the website's files into `deploy/site/www/` (at least `index.html`; `404.html` is used for missing pages), or set `SITE_ROOT` in `deploy/.env` to another folder, relative to `deploy/`. Tentabus's own server uses `SITE_ROOT=../website/public`, so tentabus.com updates with every deploy.
+4. Run `./deploy/install.sh webmail.example.com --letsencrypt`: it adds `example.com` and `www.example.com` to the certificate and starts serving them. `www` redirects to the bare domain.
+
+Updating the site later only needs new files in that folder; no restart.
+
 ## 5. Test server for testers
 
 ### Option A: testers use Gmail test accounts
