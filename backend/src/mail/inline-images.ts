@@ -20,8 +20,8 @@ export interface InlineAttachment {
 const MAX_IMAGES = 10;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
-// Content ids created by the editor: <uuid>@mintmail.
-const CONTENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@mintmail$/;
+// Content ids created by the editor: <uuid>@tentabus.
+const CONTENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@tentabus$/;
 
 /** Detects the real image type from magic bytes; never trusts the declared type. */
 export function sniff(b: Buffer): string | null {

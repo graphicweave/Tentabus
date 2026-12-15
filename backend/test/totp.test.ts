@@ -32,8 +32,8 @@ describe('TOTP', () => {
   });
 
   it('builds an otpauth link for authenticator apps', () => {
-    const url = otpauthUrl('Mintmail', 'admin@example.com', 'JBSWY3DPEHPK3PXP');
-    expect(url).toBe('otpauth://totp/Mintmail:admin%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Mintmail');
+    const url = otpauthUrl('Tentabus', 'admin@example.com', 'JBSWY3DPEHPK3PXP');
+    expect(url).toBe('otpauth://totp/Tentabus:admin%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Tentabus');
   });
 
   it('makes ten distinct backup codes and hashes them independent of case and dashes', () => {

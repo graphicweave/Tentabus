@@ -30,8 +30,8 @@ export async function up(db: Kysely<unknown>): Promise<void> {
   await sql`
     DO $$
     BEGIN
-      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mintmail_app') THEN
-        GRANT EXECUTE ON FUNCTION admin_login_lookup(text) TO mintmail_app;
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'tentabus_app') THEN
+        GRANT EXECUTE ON FUNCTION admin_login_lookup(text) TO tentabus_app;
       END IF;
     END $$;
   `.execute(db);

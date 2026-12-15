@@ -1,4 +1,4 @@
-// App icons, drawn for Mintmail in the same style as the editor icons (24x24 grid, 2px
+// App icons, drawn for Tentabus in the same style as the editor icons (24x24 grid, 2px
 // stroke, currentColor). No icon library needed.
 import type { ReactNode } from 'react';
 
@@ -64,12 +64,7 @@ export const Icon = {
 
 export type IconName = keyof typeof Icon;
 
-/** Mintmail mark: an envelope with its flap cut out of the fill. */
+/** Tentabus mark: the mascot (public/brand/tentabus-mascot.png). Decorative: the product name is always written next to it. */
 export function Logo({ size = 32, className }: { size?: number; className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false" className={className}>
-      <rect x="3" y="7" width="26" height="19" rx="4" fill="currentColor" />
-      <path d="M7 12l9 6.5 9-6.5" fill="none" stroke="var(--logo-cut, #fff)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <img src="/brand/tentabus-mascot.png" width={size} height={size} alt="" aria-hidden="true" className={className} draggable={false} />;
 }

@@ -3,10 +3,10 @@
   "skipTour": "Rondleiding overslaan",
   "showMeAround": "Rondleiding starten",
   "next": "Volgende",
-  "start": "Aan de slag met Mintmail",
+  "start": "Aan de slag met Tentabus",
   "steps": {
     "welcome": {
-      "title": "Welkom bij Mintmail",
+      "title": "Welkom bij Tentabus",
       "body": "Deze korte rondleiding wijst je de weg. Het duurt ongeveer een minuut. Je kunt de rondleiding overslaan en later weer openen via Help."
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "Mensen aan wie je schrijft",
-      "body": "Bewaar hier je contacten. Typ je een naam in het veld Aan, dan stelt Mintmail het adres voor."
+      "body": "Bewaar hier je contacten. Typ je een naam in het veld Aan, dan stelt Tentabus het adres voor."
     },
     "settings": {
       "title": "Maak het je eigen",

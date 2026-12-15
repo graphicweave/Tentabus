@@ -1,8 +1,8 @@
 /**
  * FOX-045: the separate origin that shows email content (CLAUDE.md rule 5, layer 3).
  *
- * Production: MINTMAIL_RENDER_DOMAIN (e.g. content.webmail.example.com) plus MINTMAIL_APP_ORIGIN
- * (https://webmail.example.com). Development may set MINTMAIL_RENDER_ORIGIN directly
+ * Production: TENTABUS_RENDER_DOMAIN (e.g. content.webmail.example.com) plus TENTABUS_APP_ORIGIN
+ * (https://webmail.example.com). Development may set TENTABUS_RENDER_ORIGIN directly
  * (http://127.0.0.1:3000 while the app runs on http://localhost:5173).
  * Not configured: the viewer falls back to a sandboxed srcdoc frame on the app origin, and the
  * setup check reports it.
@@ -18,11 +18,11 @@ export interface RenderConfig {
 export const RENDER_PATH = '/api/v1/render/';
 
 export function renderConfig(env: NodeJS.ProcessEnv = process.env): RenderConfig | null {
-  const domain = env.MINTMAIL_RENDER_DOMAIN?.trim();
-  const origin = env.MINTMAIL_RENDER_ORIGIN?.trim() || (domain ? `https://${domain}` : '');
+  const domain = env.TENTABUS_RENDER_DOMAIN?.trim();
+  const origin = env.TENTABUS_RENDER_ORIGIN?.trim() || (domain ? `https://${domain}` : '');
   if (!origin) return null;
-  const app = env.MINTMAIL_APP_ORIGIN?.trim();
-  if (!app) throw new Error('MINTMAIL_APP_ORIGIN is required when the render origin is set');
+  const app = env.TENTABUS_APP_ORIGIN?.trim();
+  if (!app) throw new Error('TENTABUS_APP_ORIGIN is required when the render origin is set');
 
   const r = new URL(origin);
   const a = new URL(app);

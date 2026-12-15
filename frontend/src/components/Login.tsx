@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api';
-import { Icon, Logo } from '../ui/icons';
+import { Icon } from '../ui/icons';
 
 export default function Login({ onLogin }: { onLogin: (email: string) => void }) {
   const { t } = useTranslation('shell');
@@ -30,8 +30,10 @@ export default function Login({ onLogin }: { onLogin: (email: string) => void })
     <main className="login-page">
       <form className="login" onSubmit={submit}>
         <div className="login-brand">
-          <Logo size={44} className="brand" />
-          <h1>{t('common:appName')}</h1>
+          <h1>
+            <img className="brand-logo on-light" src="/brand/tentabus-logo.png" width={200} height={44} alt={t('common:appName')} />
+            <img className="brand-logo on-dark" src="/brand/tentabus-logo-dark.png" width={200} height={44} alt={t('common:appName')} />
+          </h1>
           <p className="muted">{t('login.intro')}</p>
         </div>
         <label>

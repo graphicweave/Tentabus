@@ -1,4 +1,4 @@
-# Mintmail: Prototype (v0.1)
+# Tentabus: Prototype (v0.1)
 
 Technical prototype for the PRD's recommended "prototype before MVP" step.
 It proves: **login, folders, inbox list, open message, send, safe HTML rendering,
@@ -98,7 +98,7 @@ server option and how to keep a test install private: `docs/runbooks/install.md`
 
 ## Licence
 
-Mintmail is free software: you can redistribute it and/or modify it under the
+Tentabus is free software: you can redistribute it and/or modify it under the
 terms of the GNU General Public License (**with an exception for skins and plugins**)
 as published by the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version. See [LICENSE.md](LICENSE.md).
@@ -107,6 +107,6 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-Exception: skins and plugins that only call Mintmail's documented interfaces,
+Exception: skins and plugins that only call Tentabus's documented interfaces,
 and include it by reference for that purpose, are not considered modifications of
-Mintmail and may be licensed separately.
+Tentabus and may be licensed separately.

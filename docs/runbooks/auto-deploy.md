@@ -11,7 +11,7 @@ Anyone who can push to `dev` can change what runs on the server (the installer r
 On the server, in an install made with `deploy/install.sh` (keeps `deploy/.env`, certificates and data):
 
 ```bash
-cd /opt/mintmail
+cd /opt/tentabus
 git init -q && git remote add origin https://github.com/graphicweave/Foxalora.git
 git fetch -q origin dev && git reset -q --hard origin/dev
 git status --short     # should print nothing (secrets and certificates are gitignored)
@@ -22,28 +22,28 @@ git status --short     # should print nothing (secrets and certificates are giti
 On your own machine:
 
 ```bash
-ssh-keygen -t ed25519 -N '' -C mintmail-deploy -f mintmail-deploy
+ssh-keygen -t ed25519 -N '' -C tentabus-deploy -f tentabus-deploy
 ```
 
 On the server, add the **public** key to `~/.ssh/authorized_keys` with a forced command, so it cannot open a shell or forward ports:
 
 ```
-command="/opt/mintmail/deploy/update.sh",restrict ssh-ed25519 AAAA... mintmail-deploy
+command="/opt/tentabus/deploy/update.sh",restrict ssh-ed25519 AAAA... tentabus-deploy
 ```
 
 Test it from your machine; it should deploy the current `dev` commit:
 
 ```bash
-ssh -i mintmail-deploy ubuntu@<server-ip> "$(git rev-parse origin/dev)"
+ssh -i tentabus-deploy ubuntu@<server-ip> "$(git rev-parse origin/dev)"
 ```
 
 ### 3. GitHub settings
 
-Repository → **Settings → Environments → New environment** `foxalora` (the name from before the rename to Mintmail) (optionally restrict it to the `dev` branch). The name must match `environment:` in `deploy.yml` exactly: if it does not, GitHub silently creates an empty environment and the deploy fails with `Could not resolve hostname`. In that environment add (`DEPLOY_HOST`, `DEPLOY_USER` and `DEPLOY_URL` as **variables**, not secrets):
+Repository → **Settings → Environments → New environment** `foxalora` (the name from before the rename to Tentabus) (optionally restrict it to the `dev` branch). The name must match `environment:` in `deploy.yml` exactly: if it does not, GitHub silently creates an empty environment and the deploy fails with `Could not resolve hostname`. In that environment add (`DEPLOY_HOST`, `DEPLOY_USER` and `DEPLOY_URL` as **variables**, not secrets):
 
 | Kind | Name | Value |
 |---|---|---|
-| Secret | `DEPLOY_SSH_KEY` | contents of the private key file `mintmail-deploy` |
+| Secret | `DEPLOY_SSH_KEY` | contents of the private key file `tentabus-deploy` |
 | Secret | `DEPLOY_KNOWN_HOSTS` | output of `ssh-keyscan -t ed25519 <server-ip>` (check the fingerprint against the server) |
 | Variable | `DEPLOY_HOST` | server IP or host name |
 | Variable | `DEPLOY_USER` | `ubuntu` |

@@ -1,7 +1,7 @@
 # Publishes a release when a version tag is pushed, for example:
-#   git tag -a v0.9.0 -m "Mintmail 0.9.0" && git push origin v0.9.0
+#   git tag -a v0.9.0 -m "Tentabus 0.9.0" && git push origin v0.9.0
 # The tag must point at a commit on dev that passed CI. The release gets the source package
-# mintmail-<version>.tar.gz, its SHA-256 checksum and notes generated from the merged pull requests.
+# tentabus-<version>.tar.gz, its SHA-256 checksum and notes generated from the merged pull requests.
 # Versions with a suffix (1.0.0-beta.1) are marked as pre-releases.
 name: Release
 
@@ -42,7 +42,7 @@ jobs:
         env:
           VERSION: ${{ steps.check.outputs.version }}
         run: |
-          name="mintmail-$VERSION"
+          name="tentabus-$VERSION"
           git archive --format=tar.gz --prefix="$name/" --add-virtual-file="$name/VERSION:$VERSION" \
             -o "$name.tar.gz" "$GITHUB_SHA"
           sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
@@ -53,8 +53,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.check.outputs.version }}
         run: |
-          name="mintmail-$VERSION"
+          name="tentabus-$VERSION"
           pre=()
           [[ "$VERSION" == *-* ]] && pre=(--prerelease)
           gh release create "$GITHUB_REF_NAME" "$name.tar.gz" "$name.tar.gz.sha256" \
-            --verify-tag --title "Mintmail $VERSION" --generate-notes "${pre[@]}"
+            --verify-tag --title "Tentabus $VERSION" --generate-notes "${pre[@]}"

@@ -3,5 +3,5 @@
 services:
   web:
     volumes:
-      - ./testing/nginx/gate.conf:/etc/nginx/mintmail.d/gate.conf:ro
-      - ./testing/gate:/etc/nginx/mintmail-gate:ro # htpasswd (hashes only), managed by gate.sh
+      - ./testing/nginx/gate.conf:/etc/nginx/tentabus.d/gate.conf:ro
+      - ./testing/gate:/etc/nginx/tentabus-gate:ro # htpasswd (hashes only), managed by gate.sh

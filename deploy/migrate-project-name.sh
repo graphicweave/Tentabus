@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# One-time move of an install made before the project was renamed from Foxalora to Mintmail (2026-12).
-# install.sh runs it when the old database volume exists and the new one does not. By hand: ./deploy/migrate-from-foxalora.sh
+# One-time move of an install made under an earlier project name (Foxalora until 2026-12-03,
+# Mintmail until 2026-12-15) to the current one, Tentabus.
+# install.sh runs it when an old database volume exists and the new one does not, newest old name first.
+# By hand: OLD_PROJECT=mintmail ./deploy/migrate-project-name.sh
 #
-# 1. Removes the old foxalora-* containers (data lives in volumes, not containers).
-# 2. Copies the database volume foxalora_pgdata to mintmail_pgdata. The old volume is kept as a backup:
-#    delete it with `docker volume rm foxalora_pgdata` once Mintmail works.
-# 3. Renames the database and its roles (foxalora -> mintmail, foxalora_app -> mintmail_app) and sets
+# 1. Removes the old <old>-* containers (data lives in volumes, not containers).
+# 2. Copies the database volume <old>_pgdata to tentabus_pgdata. The old volume is kept as a backup:
+#    delete it with `docker volume rm <old>_pgdata` once Tentabus works.
+# 3. Renames the database and its roles (<old> -> tentabus, <old>_app -> tentabus_app) and sets
 #    their passwords again from deploy/.env. Grants, policies and function owners follow the rename.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-OLD_PROJECT="${OLD_PROJECT:-foxalora}"
-NEW_PROJECT="${NEW_PROJECT:-mintmail}"
+OLD_PROJECT="${OLD_PROJECT:?set OLD_PROJECT to the earlier project name, e.g. mintmail}"
+NEW_PROJECT="${NEW_PROJECT:-tentabus}"
 OLD_VOL="${OLD_PROJECT}_pgdata"
 NEW_VOL="${NEW_PROJECT}_pgdata"
 
@@ -76,4 +78,4 @@ docker exec -i "$TMP" psql -q -v ON_ERROR_STOP=1 -U "$NEW_PROJECT" -d "$NEW_PROJ
 docker stop "$TMP" >/dev/null
 
 done_ok=1
-echo "Moved to Mintmail. The old volume $OLD_VOL is kept as a backup; remove it later with: docker volume rm $OLD_VOL"
+echo "Moved to Tentabus. The old volume $OLD_VOL is kept as a backup; remove it later with: docker volume rm $OLD_VOL"
