@@ -33,14 +33,14 @@ sudo netfilter-persistent save
 
 ## 3. Get the code
 
-From a release (recommended): download the package and its checksum from the releases page, check it, and unpack it into `/opt/tentabus`. Replace `0.9.0` with the version you install.
+From a release (recommended): download the package and its checksum from the releases page, check it, and unpack it into `/opt/tentabus`. Replace `0.9.1` with the version you install.
 
 ```bash
 sudo mkdir -p /opt/tentabus && sudo chown "$USER" /opt/tentabus && cd /opt/tentabus
-curl -fLO https://github.com/graphicweave/Foxalora/releases/download/v0.9.0/tentabus-0.9.0.tar.gz
-curl -fLO https://github.com/graphicweave/Foxalora/releases/download/v0.9.0/tentabus-0.9.0.tar.gz.sha256
-sha256sum -c tentabus-0.9.0.tar.gz.sha256      # must print: tentabus-0.9.0.tar.gz: OK
-tar xzf tentabus-0.9.0.tar.gz --strip-components=1
+curl -fLO https://github.com/graphicweave/Tentabus/releases/download/v0.9.1/tentabus-0.9.1.tar.gz
+curl -fLO https://github.com/graphicweave/Tentabus/releases/download/v0.9.1/tentabus-0.9.1.tar.gz.sha256
+sha256sum -c tentabus-0.9.1.tar.gz.sha256      # must print: tentabus-0.9.1.tar.gz: OK
+tar xzf tentabus-0.9.1.tar.gz --strip-components=1
 ```
 
 **Updating to a new release:** back up `deploy/.env` and the database, download and check the new package the same way in `/opt/tentabus`, unpack it over the old files with the same `tar` command, then run `./deploy/install.sh webmail.yourdomain.com`. Secrets, certificates and data are kept, and database migrations run on start.
@@ -49,7 +49,7 @@ From the development branch (testers and automatic deploys, which need a git che
 
 ```bash
 sudo mkdir -p /opt/tentabus && sudo chown "$USER" /opt/tentabus
-git clone --branch dev https://github.com/graphicweave/Foxalora.git /opt/tentabus
+git clone --branch dev https://github.com/graphicweave/Tentabus.git /opt/tentabus
 # Without GitHub access, copy it from your machine instead (a git clone is needed for automatic deploys):
 #   git archive HEAD | ssh user@server 'tar -x -C /opt/tentabus'
 cd /opt/tentabus
