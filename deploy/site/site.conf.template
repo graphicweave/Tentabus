@@ -55,9 +55,24 @@ server {
     location ~ /\. {
         return 404;
     }
+    # Clean addresses: /about serves about.html; /about.html and /index.html redirect to /about and /.
+    location = /index.html {
+        return 301 /$is_args$args;
+    }
+    location ~ ^/(.+)\.html$ {
+        return 301 /$1$is_args$args;
+    }
+    location = /404.html {
+        internal;
+    }
+    # The home page is served directly (an internal jump to /index.html would hit the redirect above).
+    location = / {
+        limit_except GET HEAD { deny all; }
+        try_files /index.html =404;
+    }
     location / {
         limit_except GET HEAD { deny all; }
-        try_files $uri $uri.html $uri/ =404;
+        try_files $uri $uri.html =404;
     }
     location ~* \.(?:webp|png|jpg|svg|css|js|woff2)$ {
         expires 7d;
