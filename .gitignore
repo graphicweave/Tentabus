@@ -33,3 +33,6 @@ docs/DEVELOPER_HANDOFF.md
 docs/DECISIONS.md
 docs/PROTOTYPE_RESULTS.md
 docs/EDITOR_SPIKE_TIPTAP.md
+
+# The old website repository (moved into website/); a separate git repo, not part of this one.
+/mint-mail-website/
