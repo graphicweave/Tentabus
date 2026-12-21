@@ -48,6 +48,9 @@ server {
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header X-Frame-Options "DENY" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    # Pages: the browser asks on every visit whether its copy is still current (a cheap 304 when it is),
+    # so a website update shows at once. Images, CSS and fonts have their own rule at the end.
+    add_header Cache-Control "no-cache" always;
     # Static pages: their own small inline scripts and styles, Google Fonts, nothing else.
     add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" always;
 
