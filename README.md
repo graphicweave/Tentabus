@@ -1,12 +1,9 @@
-# Tentabus: Prototype (v0.1)
+# Tentabus
 
-Technical prototype for the PRD's recommended "prototype before MVP" step.
-It proves: **login, folders, inbox list, open message, send, safe HTML rendering,
-admin-mapped mail servers, SSRF guard, encrypted session vault.**
+Free and open-source webmail that hosting companies install on their own server and connect to
+the IMAP and SMTP servers they already run. Website: https://tentabus.com
 
-> Status: Phase 0 done and Phase 1 (foundations) nearly done on 2026-11-12: PostgreSQL with
-> row-level security, encrypted session vault in Valkey, database-backed server registry,
-> security test suites.
+> Status: pilot release 0.9.1, for test and pilot servers. Version 1.0 is in progress.
 
 ## Quick start (Node 22, Docker)
 
@@ -55,7 +52,7 @@ Mail servers and domains are managed with the operator CLI: `node dist/cli.js he
 | AUTH-006 TLS/STARTTLS, no silent fallback | `mail/connections.ts` |
 | AUTH-007/008 logout + idle/absolute expiry | `auth/vault.service.ts` (Valkey) |
 | AUTH-011/012 throttling + generic errors | `auth/login-throttle.service.ts`, `auth.controller.ts` |
-| MAIL-001..008, 010, 012 list/read/flags/delete (to Trash)/paginate; folders are listed but cannot be created, and messages cannot be moved yet | `mail/mail.service.ts` |
+| MAIL-001..008, 010, 012 list/read/flags/delete (to Trash)/paginate | `mail/mail.service.ts` |
 | Folder roles via IMAP SPECIAL-USE | `listFolders` |
 | UID + UIDVALIDITY in opaque message ids | `mail/message-id.ts` |
 | HTML sanitize, remote images blocked | `security/sanitize.ts` |
@@ -65,11 +62,11 @@ Mail servers and domains are managed with the operator CLI: `node dist/cli.js he
 | CSRF (SameSite=Strict + custom header) | `auth.guard.ts`, `frontend/src/api.ts` |
 | Attachment download, forced download, nosniff | `mail.controller.ts` |
 | Folder roles with names and icons, paged list, labelled toolbar, toasts | `frontend/src/components/Mailbox.tsx`, `frontend/src/mail/folders.ts` |
-| SRCH quick search (subject, sender, recipient) via IMAP SEARCH | `backend/src/mail/search.ts`, `mail.service.ts#listMessages` |
+| SRCH quick search (subject, sender, recipient), filters (`from:`, `is:unread`, `before:` ...) and search across all folders, via IMAP SEARCH | `backend/src/mail/search.ts`, `mail.service.ts#listMessages` |
 | COMP reply, reply all (without own address), forward | `frontend/src/mail/format.ts`, `Mailbox.tsx` |
 | Light and dark themes, phone layout with drawer and back button | `frontend/src/styles.css`, `frontend/src/ui/theme.ts` |
-| CONT contacts: create, edit, delete, search, several addresses; vCard import and export; suggestions while typing recipients | `backend/src/contacts/`, `frontend/src/components/Contacts.tsx`, `RecipientInput.tsx` |
-| PREF display name (used in From), theme, density, time zone; reset | `backend/src/preferences/`, `frontend/src/components/Settings.tsx` |
+| CONT contacts: create, edit, delete, search, several addresses; groups; vCard import and export, CSV import; suggestions while typing recipients | `backend/src/contacts/`, `frontend/src/components/Contacts.tsx`, `RecipientInput.tsx` |
+| PREF display name (used in From), theme, density, time zone, language, spell checking; reset | `backend/src/preferences/`, `frontend/src/components/Settings.tsx` |
 | Signatures: rich text and up to 3 images (sent as inline attachments), default per mailbox, cleaned on save | `backend/src/preferences/signature-content.ts`, `frontend/src/components/SignatureEditor.tsx` |
 | COMP drafts: saved on close and every 30 s, continue, discard with confirmation, removed after send | `backend/src/mail/outgoing.ts`, `mail.service.ts#saveDraft`, `frontend/src/components/Compose.tsx` |
 | Delete with confirmation and Undo; Restore from Trash (to the original folder or Inbox); confirmation dialogs | `frontend/src/ui/ConfirmProvider.tsx`, `Mailbox.tsx`, `mail/folders.ts#restoreTarget` |
@@ -77,14 +74,17 @@ Mail servers and domains are managed with the operator CLI: `node dist/cli.js he
 | First-run guide, tooltips on hover and focus, skip link, visual-only feedback | `frontend/src/components/Guide.tsx`, `frontend/src/ui/TooltipLayer.tsx` |
 | MAIL folders inside folders (create, rename, delete), Archive, Junk, Move menu and drag and drop, bulk actions, storage (IMAP QUOTA) | `backend/src/mail/folder-ops.ts`, `mail.service.ts#bulk`, `frontend/src/components/Mailbox.tsx`, `mail/folders.ts#folderRows` |
 | COMP sent mail saved to Sent through IMAP (same message, Bcc kept), skipped for servers that save it themselves | `backend/src/mail/outgoing.ts#buildSendMime`, `mail/sent-copy.ts` |
+| Attachments on send: size, type and content checks, executables refused | `backend/src/mail/attachments.ts` |
+| Email content served from a separate address through one-time links | `backend/src/render/` |
+| Setup wizard in the browser | `backend/src/setup/`, `frontend/src/setup/` |
+| Admin console at `/admin`: two-step verification, mail servers, domains, audit log with CSV export | `backend/src/admin/`, `frontend/src/admin/` |
+| Six interface languages (English, Arabic, Urdu, Hindi, French, Spanish), right-to-left for Arabic and Urdu | `frontend/src/i18n/` |
 
-## Deliberately NOT in the prototype
+## Not in this version
 
-CSV contact import, filtered and cross-folder search, attachments on send,
-threading, IMAP IDLE/connection pooling, admin UI,
-admin console (the setup wizard exists), i18n/RTL, SSO adapters, separate-origin email rendering,
-most tests (only backend security unit tests exist).
-All are planned.
+Conversation threads, instant new-mail updates (IMAP IDLE), connection pooling, loading remote images on
+request, branding from the admin console, health checks and metrics, and single sign-on from cPanel, Plesk
+and DirectAdmin. All are planned.
 
 ## Installing on a server (test and pilot only)
 
