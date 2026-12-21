@@ -165,6 +165,21 @@ fi
 step "Build and start (the first build takes a few minutes)"
 "${COMPOSE[@]}" up -d --build
 
+# Add-ons mount single config files into the web container. When an update replaces such a file,
+# the running container keeps seeing the old one, so recreate it (a second or two) only then.
+WEB=$("${COMPOSE[@]}" ps -q web)
+if [ -n "$WEB" ]; then
+  STALE=0
+  while read -r SRC DST; do
+    [ -f "$SRC" ] || continue
+    [ "$(sha256sum < "$SRC")" = "$(docker exec "$WEB" cat "$DST" 2>/dev/null | sha256sum)" ] || STALE=1
+  done < <(docker inspect -f '{{range .Mounts}}{{if eq .Type "bind"}}{{.Source}} {{.Destination}}{{"\n"}}{{end}}{{end}}' "$WEB")
+  if [ "$STALE" = 1 ]; then
+    echo "An add-on configuration changed; restarting the web server."
+    "${COMPOSE[@]}" up -d --force-recreate --no-deps web
+  fi
+fi
+
 printf 'Waiting for the API'
 for _ in $(seq 1 60); do
   if [ "$(docker inspect -f '{{.State.Health.Status}}' "$("${COMPOSE[@]}" ps -q api)" 2>/dev/null)" = healthy ]; then
