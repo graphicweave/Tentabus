@@ -6,8 +6,10 @@ Tentabus gives access to people's email. We treat security reports as our highes
 
 **Do not open a public issue or pull request.**
 
-Report privately to: **[security contact to be set before the repository is published]**
-(Planned: a dedicated address with a published PGP key, and GitHub private vulnerability reporting.)
+Report privately through GitHub: open the [Security tab](https://github.com/graphicweave/Tentabus/security) of this
+repository and choose **Report a vulnerability**, or go straight to the
+[private report form](https://github.com/graphicweave/Tentabus/security/advisories/new). Only the maintainers can see
+your report. You need a free GitHub account.
 
 Please include the affected version or commit, steps to reproduce, the impact you observed, and whether you want to be credited.
 
