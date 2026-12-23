@@ -33,14 +33,14 @@ sudo netfilter-persistent save
 
 ## 3. Get the code
 
-From a release (recommended): download the package and its checksum from the releases page, check it, and unpack it into `/opt/tentabus`. Replace `0.9.1` with the version you install.
+From a release (recommended): download the package and its checksum from the releases page, check it, and unpack it into `/opt/tentabus`. Replace `0.9.2` with the version you install.
 
 ```bash
 sudo mkdir -p /opt/tentabus && sudo chown "$USER" /opt/tentabus && cd /opt/tentabus
-curl -fLO https://github.com/graphicweave/Tentabus/releases/download/v0.9.1/tentabus-0.9.1.tar.gz
-curl -fLO https://github.com/graphicweave/Tentabus/releases/download/v0.9.1/tentabus-0.9.1.tar.gz.sha256
-sha256sum -c tentabus-0.9.1.tar.gz.sha256      # must print: tentabus-0.9.1.tar.gz: OK
-tar xzf tentabus-0.9.1.tar.gz --strip-components=1
+curl -fLO https://github.com/graphicweave/Tentabus/releases/download/v0.9.2/tentabus-0.9.2.tar.gz
+curl -fLO https://github.com/graphicweave/Tentabus/releases/download/v0.9.2/tentabus-0.9.2.tar.gz.sha256
+sha256sum -c tentabus-0.9.2.tar.gz.sha256      # must print: tentabus-0.9.2.tar.gz: OK
+tar xzf tentabus-0.9.2.tar.gz --strip-components=1
 ```
 
 **Updating to a new release:** back up `deploy/.env` and the database, download and check the new package the same way in `/opt/tentabus`, unpack it over the old files with the same `tar` command, then run `./deploy/install.sh webmail.yourdomain.com`. Secrets, certificates and data are kept, and database migrations run on start.
@@ -166,6 +166,42 @@ The server can also serve a static website (for example your product homepage) a
 4. Run `./deploy/install.sh webmail.example.com --letsencrypt`: it adds `example.com` and `www.example.com` to the certificate and starts serving them. `www` redirects to the bare domain.
 
 Updating the site later only needs new files in that folder; no restart.
+
+### Behind another web server (deploy/proxy)
+
+Use this instead of `install.sh` when another web server already uses ports 80 and 443 and handles HTTPS: an Opalstack "Nginx Proxy Port" app, a cPanel or Plesk server, or a server whose own nginx, Apache or Caddy serves other sites. Tentabus then listens only on `127.0.0.1:PORT` with plain HTTP, and the web server in front forwards both host names to it. It works with Docker or with podman (no root needed); the script uses whichever it finds (`ENGINE=docker` or `ENGINE=podman` to choose).
+
+1. Make the web server in front serve both host names (`webmail.yourdomain.com` and `content.webmail.yourdomain.com`) over HTTPS and forward them to `http://127.0.0.1:PORT`, keeping the `Host` header and adding `X-Forwarded-For`. On Opalstack: create the Nginx Proxy Port app (it gets the port), create a site for each name with Let's Encrypt, and attach the app to both. With your own nginx, for example:
+
+   ```nginx
+   server {
+       listen 443 ssl;
+       server_name webmail.yourdomain.com content.webmail.yourdomain.com;
+       ssl_certificate     /path/to/fullchain.pem;
+       ssl_certificate_key /path/to/privkey.pem;
+       client_max_body_size 30m;
+       location / {
+           proxy_pass http://127.0.0.1:PORT;
+           proxy_set_header Host $host;
+           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+           proxy_set_header X-Forwarded-Proto https;
+       }
+   }
+   ```
+
+2. Get the code as in section 3 (into the app's folder on Opalstack, for example `~/apps/tentabus`), then run:
+
+   ```bash
+   ./deploy/proxy/install.sh webmail.yourdomain.com PORT
+   ```
+
+   It creates `deploy/.env`, writes `deploy/compose-proxy.yml` (the normal stack with the web container on `127.0.0.1:PORT`) and `deploy/nginx-proxy.conf.template` (the normal security headers, no TLS), builds and starts the stack, checks that Tentabus answers on the port, and prints the setup link. With podman it also adds an `@reboot` crontab job, because podman has no service that restarts containers; Docker restarts them itself.
+
+3. Open the setup link and continue with section 4a.
+
+Day-to-day commands use the same files: `docker compose --env-file .env -f compose-proxy.yml ps` (or `podman-compose ...`) in `deploy/`. Run the operator CLI inside the running app container, `... exec -T api node dist/cli.js admin:reset-password you@yourdomain.com`; with podman, `podman-compose run` would restart the stack. Updating: unpack the new release over the old files and run the script again with the same name and port.
+
+Tested on 2026-12-23 from the 0.9.1 package with podman 5.7 (podman-compose 1.5) and Docker 29, both behind an HTTPS nginx in front: all setup checks green, security headers sent once, the visitor's address reaches the login limit, restart after reboot. Not yet tested on a real Opalstack account, or with Apache or Caddy in front.
 
 ## 5. Test server for testers
 

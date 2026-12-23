@@ -3,7 +3,7 @@
 Free and open-source webmail that hosting companies install on their own server and connect to
 the IMAP and SMTP servers they already run. Website: https://tentabus.com
 
-> Status: pilot release 0.9.1, for test and pilot servers. Version 1.0 is in progress.
+> Status: pilot release 0.9.2, for test and pilot servers. Version 1.0 is in progress.
 
 ## Quick start (Node 22, Docker)
 
@@ -91,6 +91,10 @@ and DirectAdmin. All are planned.
 `./deploy/install.sh webmail.yourdomain.com --letsencrypt you@yourdomain.com` builds and starts
 Nginx, the API, PostgreSQL and Valkey with generated secrets. Full guide, including a free
 server option and how to keep a test install private: `docs/runbooks/install.md`.
+
+When another web server already uses ports 80 and 443 (an Opalstack app, a cPanel or Plesk
+server, your own nginx), `./deploy/proxy/install.sh webmail.yourdomain.com PORT` runs Tentabus
+behind it on one local port, with Docker or podman. See "Behind another web server" in the guide.
 
 ## Known gaps
 

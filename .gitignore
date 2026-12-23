@@ -9,6 +9,9 @@ dev/mailservers/certs/
 deploy/mail-servers.json
 deploy/certs/
 deploy/.env
+# Written by deploy/proxy/install.sh
+deploy/compose-proxy.yml
+deploy/nginx-proxy.conf.template
 deploy/acme/
 deploy/letsencrypt/
 
