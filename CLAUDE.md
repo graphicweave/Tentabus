@@ -160,7 +160,7 @@ Roadmap epics E19 to E23 (rules, scheduling, multi-account, OpenPGP, AI) are out
 | ID | Question | What to do |
 | --- | --- | --- |
 | OPEN-1 | How SSO obtains mailbox access (OAuth2, master auth, panel credential) | Run the spike on a real cPanel and Dovecot setup, then ask for approval |
-| OPEN-2 | Shared hosting without Docker | Assume Docker-only for v1.0 unless told otherwise |
+| OPEN-2 | Shared hosting without Docker | Assume containers only for v1.0 unless told otherwise. **Extended 2026-12-23:** `deploy/proxy/install.sh` runs the same containers with Docker or podman (no root) behind another web server, for example on Opalstack (`docs/DECISIONS.md` D-013) |
 | OPEN-3 | Rich-text editor | **Decided 2026-11-12: Tiptap**, made email-specific; Squire is the fallback (`docs/DECISIONS.md` D-003). Spike FOX-051 proves the risky parts |
 | OPEN-4 | Append to Sent through IMAP or rely on the server | **Decided 2026-11-13: Tentabus appends the sent message to Sent through IMAP**, except on servers marked "saves sent mail itself" (Gmail) (`docs/DECISIONS.md` D-011) |
 
