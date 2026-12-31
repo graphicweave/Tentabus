@@ -45,11 +45,12 @@ tar xzf tentabus-0.9.2.tar.gz --strip-components=1
 
 **Updating to a new release:** back up `deploy/.env` and the database, download and check the new package the same way in `/opt/tentabus`, unpack it over the old files with the same `tar` command, then run `./deploy/install.sh webmail.yourdomain.com`. Secrets, certificates and data are kept, and database migrations run on start.
 
-From the development branch (testers and automatic deploys, which need a git checkout):
+From git (a checkout that you update with `git pull`). Use `main`, the released code. Use `dev`, the newest changes that are not released yet, only on a test server: the automatic deploys in `docs/runbooks/auto-deploy.md` follow `dev`.
 
 ```bash
 sudo mkdir -p /opt/tentabus && sudo chown "$USER" /opt/tentabus
-git clone --branch dev https://github.com/graphicweave/Tentabus.git /opt/tentabus
+git clone --branch main https://github.com/graphicweave/Tentabus.git /opt/tentabus
+# test server only: git clone --branch dev https://github.com/graphicweave/Tentabus.git /opt/tentabus
 # Without GitHub access, copy it from your machine instead (a git clone is needed for automatic deploys):
 #   git archive HEAD | ssh user@server 'tar -x -C /opt/tentabus'
 cd /opt/tentabus
